@@ -17,6 +17,7 @@ interface Run {
   runId: string;
   variant: string;
   agent: string;
+  auth: string;
   meta: any;
   tscOk: boolean;
   testsPassed: number;
@@ -38,6 +39,7 @@ for (const name of readdirSync(outRoot).sort()) {
     runId: meta.runId,
     variant: meta.variant,
     agent: meta.agent,
+    auth: meta.auth ?? 'key',
     meta,
     tscOk: readJson(join(dir, 'eval/tsc.json'))?.ok === true,
     testsPassed: acceptance?.numPassedTests ?? 0,
