@@ -23,6 +23,10 @@ interface Run {
   testsPassed: number;
   testsTotal: number;
   tokens: number;
+  // Billed cost of an API-key run. Null for subscription runs and tools that report no cost.
+  apiCostUsd: number | null;
+  // Subscription runs only: what the run would have cost at API list prices. Not billed, not a cost.
+  listPriceEstimateUsd: number | null;
   model: StructureModel | null;
 }
 
@@ -35,16 +39,22 @@ for (const name of readdirSync(outRoot).sort()) {
   }
   const acceptance = readJson(join(dir, 'eval/acceptance.json'));
   const hasSource = existsSync(join(dir, 'work/src'));
+  const auth = meta.auth ?? 'key';
+  const tokens = readJson(join(dir, 'eval/tokens.json'));
+  const costUsd: number | null = typeof tokens?.costUsd === 'number' ? tokens.costUsd : null;
   runs.push({
     runId: meta.runId,
     variant: meta.variant,
     agent: meta.agent,
-    auth: meta.auth ?? 'key',
+    auth,
     meta,
     tscOk: readJson(join(dir, 'eval/tsc.json'))?.ok === true,
     testsPassed: acceptance?.numPassedTests ?? 0,
     testsTotal: acceptance?.numTotalTests ?? 67,
-    tokens: readJson(join(dir, 'eval/tokens.json'))?.totalTokens ?? 0,
+    tokens: tokens?.totalTokens ?? 0,
+    // The basis comes from meta.json, so runs evaluated before tokens.json had costBasis are split too.
+    apiCostUsd: auth === 'subscription' ? null : costUsd,
+    listPriceEstimateUsd: auth === 'subscription' ? costUsd : null,
     model: hasSource ? extract(join(dir, 'work')) : null,
   });
 }
@@ -62,7 +72,12 @@ const byVariant = variants.map((variant) => {
   }
   const mean = (xs: number[]): number | null =>
     xs.length === 0 ? null : xs.reduce((a, b) => a + b, 0) / xs.length;
+  const median = (xs: number[]): number | null =>
+    [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] ?? null;
+  const present = (xs: (number | null)[]): number[] => xs.filter((x): x is number => x !== null);
   const all = runs.filter((r) => r.variant === variant);
+  const apiCosts = present(all.map((r) => r.apiCostUsd));
+  const estimates = present(all.map((r) => r.listPriceEstimateUsd));
   return {
     variant,
     runs: all.length,
@@ -72,8 +87,12 @@ const byVariant = variants.map((variant) => {
     meanBetweenAgents: mean(between),
     testPassRate: mean(all.map((r) => r.testsPassed / r.testsTotal)),
     tscPassRate: mean(all.map((r) => (r.tscOk ? 1 : 0))),
-    medianTokens:
-      [...all.map((r) => r.tokens)].sort((a, b) => a - b)[Math.floor(all.length / 2)] ?? null,
+    medianTokens: median(all.map((r) => r.tokens)),
+    // Kept apart on purpose: billed API cost and list-price estimates of subscription runs.
+    medianApiCostUsd: median(apiCosts),
+    runsWithApiCost: apiCosts.length,
+    medianListPriceEstimateUsd: median(estimates),
+    runsWithListPriceEstimate: estimates.length,
   };
 });
 

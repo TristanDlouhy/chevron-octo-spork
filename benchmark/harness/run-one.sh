@@ -88,9 +88,13 @@ if [[ -d "$BENCH/variants/$VARIANT/extra" ]]; then
 fi
 cp "$BENCH/variants/$VARIANT/prompt.md" "$RUN/prompt.md"
 
+# node_modules stays out of both commits. The exclusion lives in .git/info/exclude, not in a .gitignore,
+# so the scaffold the agent sees is unchanged and the agent cannot undo it by editing .gitignore.
 docker run --rm -v "$RUN/work:/work" "$IMAGE" sh -c '
   npm install --no-audit --no-fund --loglevel=error >/dev/null &&
-  git init -q && git add -A &&
+  git init -q &&
+  mkdir -p .git/info && echo node_modules/ >>.git/info/exclude &&
+  git add -A &&
   git -c user.name=bench -c user.email=bench@localhost commit -qm scaffold'
 
 case "$TOOL" in

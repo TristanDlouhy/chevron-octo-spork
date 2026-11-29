@@ -17,5 +17,6 @@ docker run --rm -v "$REPO:/repo" -v "$RUN/work:/solution:ro" -v "$RUN/eval:/eval
   -w /repo/benchmark "$IMAGE" sh -c \
   'npx vitest run --config acceptance/vitest.config.ts --reporter=json --outputFile=/eval/acceptance.json >/eval/acceptance.log 2>&1 || true'
 
-node "$HERE/tokens.ts" "$RUN/logs/transcript.jsonl" >"$RUN/eval/tokens.json"
+AUTH=$(node -e 'console.log(require(process.argv[1]).auth ?? "key")' "$RUN/meta.json")
+node "$HERE/tokens.ts" "$RUN/logs/transcript.jsonl" "$AUTH" >"$RUN/eval/tokens.json"
 echo "evaluated $(basename "$RUN")"
