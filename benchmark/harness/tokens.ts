@@ -1,5 +1,5 @@
 // Extract token usage from a Claude Code, Gemini CLI or Codex CLI JSON-lines transcript.
-// Usage: node harness/tokens.ts <transcript.jsonl>
+// Usage: node harness/tokens.ts <transcript.jsonl> [key|subscription]
 import { readFileSync } from 'node:fs';
 
 type Json = Record<string, unknown>;
@@ -24,8 +24,12 @@ function num(v: unknown): number {
 let input = 0;
 let output = 0;
 let cached = 0;
-// Claude Code reports what the run would cost at API prices, also when it ran on a subscription.
+// Claude Code reports what the run would cost at API list prices, also when it ran on a subscription.
+// Only with an API key is that the amount billed; on a subscription it is an estimate, nothing is billed
+// per run. costBasis says which, so the two are never added up or compared as if they were the same.
+const auth = process.argv[3] ?? 'key';
 const costUsd = typeof result?.['total_cost_usd'] === 'number' ? result['total_cost_usd'] : null;
+const costBasis = costUsd === null ? null : auth === 'subscription' ? 'list-price-estimate' : 'api';
 const codexTurns = events.filter((e) => e['type'] === 'turn.completed');
 if (codexTurns.length > 0) {
   // Codex CLI: one usage block per turn; input_tokens includes the cached part.
@@ -59,6 +63,7 @@ process.stdout.write(
       totalTokens: input + cached + output,
       turns: codexTurns.length > 0 ? codexTurns.length : num(result?.['num_turns']),
       costUsd,
+      costBasis,
       raw: result ?? null,
     },
     null,

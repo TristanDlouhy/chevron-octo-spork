@@ -34,8 +34,11 @@ schreibt. Er muss für UID 1000 beschreibbar sein und wird wie ein Passwort beha
 
 Was ein Abo für die Messung bedeutet:
 
-- Kosten sind nur geschätzt. Claude Code meldet `total_cost_usd` zu API-Preisen, Codex meldet keine
-  Kosten. Tokens werden in beiden Modi gleich gezählt.
+- Kosten sind nur geschätzt. Claude Code meldet `total_cost_usd` zu API-Listenpreisen, auch im Abo;
+  abgerechnet wird pro Lauf nichts. Codex meldet keine Kosten. `tokens.json` trägt deshalb
+  `costBasis` (`api` oder `list-price-estimate`), und `summarize.ts` führt die Werte getrennt:
+  `apiCostUsd` für Key-Läufe, `listPriceEstimateUsd` für Abo-Läufe, je Variante mit eigenem Median.
+  Die beiden nie addieren oder als Kostenvergleich lesen. Tokens werden in beiden Modi gleich gezählt.
 - Abo-Limits (bei Claude 5-Stunden-Fenster und Wochenlimit) unterbrechen Pläne. `run-one.sh` setzt
   `limitHit`, wenn das Transkript einen Limit-Abbruch zeigt. `run-plan.sh` verschiebt einen solchen
   Lauf nach `_aborted/`, vermerkt ihn in `_aborted/log.txt` und hält an. Nach dem Reset denselben
@@ -74,6 +77,10 @@ Läufe landen in `~/chevron-runs/<variante>-<agent>-r<n>/` (anpassbar mit `CHEVR
 | `logs/transcript.jsonl` | vollständiges Transkript (stream-json)                                               |
 | `meta.json`             | Agent, Modell, Auth-Modus, Versionen, Start, Ende, Exit-Code, Timeout, Limit-Abbruch |
 | `eval/`                 | `tsc`-Ergebnis, versteckte Tests (`acceptance.json`), Tokens, geschätzte Kosten      |
+
+`node_modules/` steht in `work/.git/info/exclude` und landet in keinem der beiden Commits. Das Gerüst
+selbst bekommt keine `.gitignore`, damit alle Varianten dasselbe Gerüst sehen und ein Agent den
+Ausschluss nicht versehentlich aufhebt.
 
 Ein bestehender Lauf wird nie überschrieben. Nur bei Infrastrukturfehlern darf ein Lauf gelöscht und
 neu gefahren werden; das wird im Lauflog des Berichts vermerkt.
