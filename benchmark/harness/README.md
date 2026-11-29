@@ -11,6 +11,33 @@ Chevron-Regelwerk, keine `CLAUDE.md`, keine Agent-Einstellungen des Nutzerkontos
 - `harness/.env` nach Vorlage `.env.example`, mit den Zugängen für den gewählten Auth-Modus (siehe
   unten).
 
+## Schnellstart: Pilot nur mit Claude-Abo (A1, A2)
+
+Docker muss laufen (unter Windows: Docker Desktop mit WSL-Integration). `harness/.env` braucht nur
+`CLAUDE_CODE_OAUTH_TOKEN`. Alle Befehle im Repository-Wurzelordner:
+
+```sh
+git checkout main && git pull
+pnpm install
+docker build -t chevron-bench:latest benchmark/harness
+
+# Eigener Ordner für den Pilot, damit Probeläufe nicht in die Auswertung geraten
+export CHEVRON_RUNS=~/chevron-runs/pilot-a
+
+# 2 Agents × 5 Wiederholungen = 10 Läufe in zufälliger Reihenfolge
+node benchmark/harness/plan.ts 20261129 5 A A1,A2 > "$CHEVRON_RUNS.plan.txt"
+CHEVRON_AUTH=subscription benchmark/harness/run-plan.sh "$CHEVRON_RUNS.plan.txt"
+
+# Auswertung, wenn alle 10 Läufe fertig sind
+node benchmark/harness/summarize.ts > pilot-summary.json
+node benchmark/metric/src/cli.ts "$CHEVRON_RUNS"/A-* > pilot-distances.json
+```
+
+Stoppt `run-plan.sh` wegen eines Abo-Limits, nach dem Reset dieselben Zeilen `export …` und
+`CHEVRON_AUTH=subscription benchmark/harness/run-plan.sh …` erneut ausführen. Fertige Läufe werden
+übersprungen. Ein Lauf dauert höchstens 45 Minuten, der ganze Pilot also bis zu 7,5 Stunden reine
+Laufzeit. Am besten in `tmux` starten, damit ein geschlossenes Terminal den Plan nicht abbricht.
+
 ## Auth-Modus: API-Key oder Abo
 
 `CHEVRON_AUTH` wählt pro Aufruf, wie sich die Agent-CLI anmeldet. Die Variable wird beim Aufruf
