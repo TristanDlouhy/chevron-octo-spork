@@ -96,13 +96,13 @@ setzt die Optionen fest), **CLI** = Prüfung durch `chevron check` (dateisystem-
 | [CHV003](#chv003) | no-type-escape                | keine `as`-Assertions (außer `as const`), kein `!`        | TSE            | aktiv          |
 | [CHV004](#chv004) | no-ts-directives              | kein `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`      | TSE            | aktiv          |
 | [CHV005](#chv005) | explicit-boundary-types       | exportierte Funktionen und Methoden haben Rückgabetypen   | TSE            | aktiv          |
-| [CHV010](#chv010) | module-layout                 | fester Ordner- und Dateiaufbau je Modul                   | CLI            | geplant        |
-| [CHV011](#chv011) | file-naming                   | kebab-case plus festes Suffix je Schicht                  | ESLint         | geplant        |
-| [CHV012](#chv012) | declaration-naming            | Bezeichner passen zum Dateinamen                          | ESLint         | geplant        |
-| [CHV013](#chv013) | no-default-export             | nur benannte Exporte                                      | ESLint         | geplant        |
-| [CHV014](#chv014) | single-barrel                 | `index.ts` nur im Modul-Wurzelordner                      | CLI            | geplant        |
-| [CHV020](#chv020) | one-contract-one-impl         | je Service/Use Case genau ein Interface + eine Impl.      | CLI + ESLint   | geplant        |
-| [CHV021](#chv021) | no-inheritance                | kein `extends` bei Klassen und Verträgen, kein `abstract` | ESLint         | geplant        |
+| [CHV010](#chv010) | module-layout                 | fester Ordner- und Dateiaufbau je Modul                   | CLI            | aktiv          |
+| [CHV011](#chv011) | file-naming                   | kebab-case plus festes Suffix je Schicht                  | ESLint         | aktiv          |
+| [CHV012](#chv012) | declaration-naming            | Bezeichner passen zum Dateinamen                          | ESLint         | aktiv          |
+| [CHV013](#chv013) | no-default-export             | nur benannte Exporte                                      | ESLint         | aktiv          |
+| [CHV014](#chv014) | single-barrel                 | `index.ts` nur im Modul-Wurzelordner                      | ESLint         | aktiv          |
+| [CHV020](#chv020) | one-contract-one-impl         | je Service/Use Case genau ein Interface + eine Impl.      | CLI + ESLint   | aktiv          |
+| [CHV021](#chv021) | no-inheritance                | kein `extends` bei Klassen und Verträgen, kein `abstract` | ESLint         | aktiv          |
 | [CHV022](#chv022) | interface-for-contracts-only  | `interface` nur für Verträge, Daten sind `type`           | ESLint         | geplant        |
 | [CHV023](#chv023) | use-case-shape                | ein Use Case hat genau eine Methode `execute`             | ESLint         | geplant        |
 | [CHV024](#chv024) | constructor-injection         | Abhängigkeiten nur per Konstruktor, typisiert als Vertrag | ESLint         | geplant        |
@@ -118,7 +118,8 @@ setzt die Optionen fest), **CLI** = Prüfung durch `chevron check` (dateisystem-
 | [CHV090](#chv090) | no-inline-config              | keine `eslint-disable`-Kommentare                         | Config + CLI   | aktiv (Config) |
 | [CHV091](#chv091) | baseline-ratchet              | Baseline darf nur schrumpfen                              | CLI            | geplant        |
 
-„aktiv“ heißt: in `chevron.configs.recommended` des ESLint-Plugins bereits eingeschaltet.
+„aktiv“ heißt: bereits umgesetzt. ESLint- und TSE-Regeln sind in `chevron.configs.recommended`
+eingeschaltet, CLI-Regeln prüft `chevron check`.
 
 ---
 
@@ -405,7 +406,9 @@ CHV012 declaration-naming: 'find-gate.use-case.ts' must export interface 'FindGa
 **no-default-export** · Prüfung: ESLint
 
 **Aussage.** Es gibt nur benannte Exporte. Default-Exporte erlauben beliebige Namen beim Import und
-zerstören die Gleichförmigkeit.
+zerstören die Gleichförmigkeit. Die Regel gilt für Moduldateien; Einstiegspunkte von Werkzeugen außerhalb
+der Module (Konfigurationsdateien, ESLint-Formatter) dürfen einen Default-Export haben, wenn das
+Werkzeug ihn verlangt.
 
 **Schlecht**: `export default class FindGateImpl { … }`
 
@@ -419,10 +422,11 @@ CHV013 no-default-export: Default export in 'find-gate.use-case.impl.ts'. Fix: U
 
 ### CHV014
 
-**single-barrel** · Prüfung: CLI
+**single-barrel** · Prüfung: ESLint (über den Dateipfad)
 
 **Aussage.** Pro Modul gibt es genau eine `index.ts`, im Modul-Wurzelordner. Sie enthält nur
-Re-Exporte (`export { … } from` / `export type { … } from`), keine eigene Logik. Exportiert werden
+Re-Exporte (`export { … } from` / `export type { … } from`), keine eigene Logik und kein
+`export *`. Exportiert werden
 dürfen: Domain-Typen, Vertrags-Interfaces samt Ein-/Ausgabetypen, Adapter-Klassen und die
 `create<Modul>Module`-Funktion. Nicht exportiert werden: `*.impl.ts`.
 

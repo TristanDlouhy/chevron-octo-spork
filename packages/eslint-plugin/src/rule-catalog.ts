@@ -82,7 +82,7 @@ export const ruleCatalog = [
     slug: 'module-layout',
     summary: 'Fixed directory and file layout per module.',
     checks: ['cli'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -90,7 +90,7 @@ export const ruleCatalog = [
     slug: 'file-naming',
     summary: 'kebab-case file names with a fixed suffix per layer.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -98,7 +98,7 @@ export const ruleCatalog = [
     slug: 'declaration-naming',
     summary: 'Main declaration name follows from the file name.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -106,15 +106,15 @@ export const ruleCatalog = [
     slug: 'no-default-export',
     summary: 'Named exports only.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
     id: 'CHV014',
     slug: 'single-barrel',
     summary: 'index.ts only at the module root, re-exports only.',
-    checks: ['cli'],
-    status: 'planned',
+    checks: ['eslint'],
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -122,7 +122,7 @@ export const ruleCatalog = [
     slug: 'one-contract-one-impl',
     summary: 'Exactly one interface and one implementation per service/use case.',
     checks: ['cli', 'eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -130,7 +130,7 @@ export const ruleCatalog = [
     slug: 'no-inheritance',
     summary: "No 'extends' on classes or contracts, no 'abstract'.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {

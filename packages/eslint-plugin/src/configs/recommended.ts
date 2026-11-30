@@ -1,5 +1,7 @@
-import type { Linter } from 'eslint';
+import type { ESLint, Linter } from 'eslint';
 import tseslint from 'typescript-eslint';
+
+import { chevronRules } from '../rules/index.js';
 
 /**
  * Rules that Chevron delegates to typescript-eslint, with fixed options.
@@ -34,6 +36,26 @@ const delegatedRules: Linter.RulesRecord = {
   ],
 };
 
+/** Every custom Chevron rule is an error; status 'active' in rule-catalog.ts. */
+const customRules: Linter.RulesRecord = Object.fromEntries(
+  Object.keys(chevronRules).map((name: string) => [`chevron/${name}`, 'error']),
+);
+
+/**
+ * typescript-eslint's `RuleModule` type does not match ESLint 10's `Plugin` type (ESLint 10 removed
+ * deprecated context methods that typescript-eslint 8 still declares). At runtime the object is a
+ * valid ESLint plugin; this guard bridges the types without a type assertion (CHV003).
+ */
+function isEslintPlugin(value: unknown): value is ESLint.Plugin {
+  return typeof value === 'object' && value !== null && 'rules' in value;
+}
+
+const chevronPluginValue: unknown = { rules: chevronRules };
+if (!isEslintPlugin(chevronPluginValue)) {
+  throw new TypeError('Chevron rules do not form an ESLint plugin');
+}
+const chevronPlugin: ESLint.Plugin = chevronPluginValue;
+
 export type RecommendedConfigOptions = {
   /** Directory used as root for typed linting (usually `import.meta.dirname` of eslint.config.js). */
   readonly tsconfigRootDir: string;
@@ -56,13 +78,14 @@ export function createRecommendedConfig(options: RecommendedConfigOptions): Lint
       },
       plugins: {
         '@typescript-eslint': tseslint.plugin,
+        chevron: chevronPlugin,
       },
       // CHV090 no-inline-config
       linterOptions: {
         noInlineConfig: true,
         reportUnusedDisableDirectives: 'error',
       },
-      rules: delegatedRules,
+      rules: { ...delegatedRules, ...customRules },
     },
   ];
 }
