@@ -157,3 +157,60 @@ export function mainDeclaration(modulePath: ModulePath): MainDeclaration | undef
     ? { kind: 'interface', name, typePrefix: base }
     : { kind: 'class', name: `${name}Impl`, typePrefix: undefined };
 }
+
+/** Role of a file inside its module, as used by the import matrix (CHV030). */
+export type FileRole =
+  | 'domain'
+  | 'ports'
+  | 'services-contract'
+  | 'services-impl'
+  | 'use-cases-contract'
+  | 'use-cases-impl'
+  | 'adapters'
+  | 'module'
+  | 'index';
+
+/** Undefined for tests, nested files and anything CHV010/CHV011 already reject. */
+export function fileRole(modulePath: ModulePath): FileRole | undefined {
+  const fileName = modulePath.segments[modulePath.segments.length - 1] ?? '';
+  if (fileName.endsWith('.test.ts')) {
+    return undefined;
+  }
+  if (modulePath.segments.length === 1) {
+    if (fileName === 'index.ts') {
+      return 'index';
+    }
+    return fileName === `${modulePath.moduleName}.module.ts` ? 'module' : undefined;
+  }
+  const layer = modulePath.segments[0] ?? '';
+  if (modulePath.segments.length !== 2 || !isLayer(layer)) {
+    return undefined;
+  }
+  if (layer === 'services' || layer === 'use-cases') {
+    const contract = classifyContractFile(fileName);
+    return contract === undefined ? undefined : `${layer}-${contract.role}`;
+  }
+  return layer;
+}
+
+/**
+ * Resolves a relative import specifier to the `.ts` file it names without touching the file system
+ * (`./x.js` -> `x.ts`, `./x.port` -> `x.port.ts`, `../dir` -> `dir/index.ts`). Under NodeNext every
+ * file import carries an extension, so an extensionless specifier is a directory. Returns undefined
+ * for package imports.
+ */
+export function resolveRelativeImport(importer: string, specifier: string): string | undefined {
+  if (!specifier.startsWith('.')) {
+    return undefined;
+  }
+  const target = path.resolve(path.dirname(importer), specifier);
+  if (/\.[cm]?ts$/.test(target)) {
+    return target;
+  }
+  if (/\.[cm]?js$/.test(target)) {
+    return target.replace(/js$/, 'ts');
+  }
+  return specifier.endsWith('/') || path.extname(target) === ''
+    ? path.join(target, 'index.ts')
+    : `${target}.ts`;
+}

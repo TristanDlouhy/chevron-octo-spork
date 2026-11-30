@@ -9,6 +9,7 @@ import {
   writeBaseline,
 } from './baseline.js';
 import { checkContractPairs } from './contract-pairs.js';
+import { checkImportCycles } from './import-cycles.js';
 import { runEslint } from './run-eslint.js';
 import { compareFindings, type ChevronFinding } from './finding.js';
 import { checkModuleLayout } from './module-layout.js';
@@ -29,6 +30,7 @@ async function collect(projectDir: string): Promise<ChevronFinding[]> {
     ...(await runEslint(projectDir, SOURCE_PATTERNS)),
     ...checkModuleLayout(projectDir, MODULES_DIR),
     ...checkContractPairs(projectDir, MODULES_DIR),
+    ...checkImportCycles(projectDir, 'src'),
   ].sort(compareFindings);
 }
 

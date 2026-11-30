@@ -17,6 +17,17 @@ const violations = path.join(here, 'fixtures', 'violations');
 const reference = path.resolve(here, '..', '..', '..', 'examples', 'gate-registry');
 
 const EXPECTED = [
+  'CHV032 beacon:1',
+  'CHV030 beacon/use-cases/ping-beacon.use-case.impl.ts:1',
+  'CHV032 dialing/domain/dial-tone.ts:1',
+  'CHV030 dialing/domain/dial.ts:1',
+  'CHV033 dialing/domain/dial.ts:7',
+  'CHV033 dialing/services/dial-plan.service.impl.ts:1',
+  'CHV030 dialing/services/dial-plan.service.impl.ts:3',
+  'CHV033 dialing/services/dial-plan.service.impl.ts:8',
+  'CHV030 dialing/services/dial-plan.service.ts:1',
+  'CHV031 dialing/use-cases/start-dial.use-case.impl.ts:3',
+  'CHV030 dialing/use-cases/start-dial.use-case.impl.ts:4',
   'CHV022 beacon/domain/beacon.ts:1',
   'CHV022 beacon/domain/beacon.ts:5',
   'CHV025 beacon/use-cases/ping-beacon.use-case.impl.ts:4',

@@ -19,6 +19,7 @@ export {
   LAYERS,
   partnerFileName,
   resolveModulePath,
+  resolveRelativeImport,
   type ContractFile,
   type ModulePath,
 } from './rules/module-path.js';

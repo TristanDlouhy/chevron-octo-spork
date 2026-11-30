@@ -107,10 +107,10 @@ setzt die Optionen fest), **CLI** = Prüfung durch `chevron check` (dateisystem-
 | [CHV023](#chv023) | use-case-shape                | ein Use Case hat genau eine Methode `execute`             | ESLint         | aktiv          |
 | [CHV024](#chv024) | constructor-injection         | Abhängigkeiten nur per Konstruktor, typisiert als Vertrag | ESLint         | aktiv          |
 | [CHV025](#chv025) | impl-only-in-composition-root | `*.impl.ts` nur im Composition Root importieren           | ESLint         | aktiv          |
-| [CHV030](#chv030) | layer-imports                 | feste Import-Matrix zwischen Schichten                    | ESLint         | geplant        |
-| [CHV031](#chv031) | module-public-api             | fremde Module nur über deren `index.ts`                   | ESLint         | geplant        |
-| [CHV032](#chv032) | no-cycles                     | keine Kreisbezüge zwischen Dateien und Modulen            | CLI            | geplant        |
-| [CHV033](#chv033) | pure-core                     | externe Pakete und Node-Builtins nur in Adaptern          | ESLint         | geplant        |
+| [CHV030](#chv030) | layer-imports                 | feste Import-Matrix zwischen Schichten                    | ESLint         | aktiv          |
+| [CHV031](#chv031) | module-public-api             | fremde Module nur über deren `index.ts`                   | ESLint         | aktiv          |
+| [CHV032](#chv032) | no-cycles                     | keine Kreisbezüge zwischen Dateien und Modulen            | CLI            | aktiv          |
+| [CHV033](#chv033) | pure-core                     | externe Pakete und Node-Builtins nur in Adaptern          | ESLint         | aktiv          |
 | [CHV040](#chv040) | no-throw-in-core              | kein `throw` außerhalb von Adaptern                       | ESLint         | geplant        |
 | [CHV041](#chv041) | try-catch-only-in-adapters    | `try`/`catch` nur in Adaptern                             | ESLint         | geplant        |
 | [CHV042](#chv042) | result-return                 | Vertragsmethoden geben ein Result zurück                  | ESLint (typed) | geplant        |
@@ -679,8 +679,12 @@ CHV025 impl-only-in-composition-root: 'find-gate.use-case.impl.ts' imports '../s
 | `index.ts`            |   ✅   |  ✅   |          ✅          |       ❌        |          ✅           |        ❌        |    ✅    |            ❌            |
 
 ¹ nur `import type` von Fehlertypen, die im eigenen Fehlertyp vorkommen (z. B. `GateRepositoryError`, `GateLookupError`).
+Maschinell geprüft wird nur, dass es ein `import type` ist.
 ² nur Use-Case-Interfaces fremder Module (über deren `index.ts`). Die Instanz kommt per
 Konstruktor; die Verdrahtung macht der Composition Root der Anwendung. Kreise sind verboten (CHV032).
+
+Imports von `*.impl.ts` meldet CHV025 (in `index.ts` CHV014), nicht CHV030. Imports aus fremden
+Modulen an `index.ts` vorbei meldet CHV031.
 
 Daraus folgen die Aufrufregeln: **Services rufen keine Services, Use Cases rufen keine Use Cases
 desselben Moduls, Adapter rufen nur Use Cases.**
@@ -747,8 +751,9 @@ CHV032 no-cycles: Module cycle dialing -> energy-budget -> dialing. Fix: Break t
 **Aussage.** Imports von npm-Paketen und Node-Builtins (`node:fs`, `node:http` …) sind nur in
 `adapters/` und im Composition Root erlaubt. Einzige Ausnahme: die konfigurierte Result-Bibliothek
 (Standard: `neverthrow`), die überall erlaubt ist. Ebenso verboten im Kern: globale I/O- und
-Zeitquellen (`fetch`, `process`, `console`, `Date.now()`, `new Date()`, `Math.random()`); sie
-kommen über Ports (z. B. `Clock`).
+Zeitquellen (`fetch`, `process`, `console`, `crypto`, `performance`, `setTimeout`, `setInterval`,
+`setImmediate`, `Date.now()`, `new Date()` ohne Argument, `Math.random()`); sie kommen über Ports
+(z. B. `Clock`).
 
 **Schlecht**
 

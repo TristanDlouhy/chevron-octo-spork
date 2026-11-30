@@ -170,7 +170,7 @@ export const ruleCatalog = [
     slug: 'layer-imports',
     summary: 'Fixed import matrix between layers.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -178,7 +178,7 @@ export const ruleCatalog = [
     slug: 'module-public-api',
     summary: 'Other modules only via their index.ts.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -186,7 +186,7 @@ export const ruleCatalog = [
     slug: 'no-cycles',
     summary: 'No import cycles between files or modules.',
     checks: ['cli'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -194,7 +194,7 @@ export const ruleCatalog = [
     slug: 'pure-core',
     summary: 'npm packages and Node builtins only in adapters.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {

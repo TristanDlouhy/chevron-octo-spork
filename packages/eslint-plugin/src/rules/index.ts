@@ -2,10 +2,13 @@ import { constructorInjection } from './constructor-injection.js';
 import { declarationNaming } from './declaration-naming.js';
 import { fileNaming } from './file-naming.js';
 import { implOnlyInCompositionRoot } from './impl-only-in-composition-root.js';
+import { layerImports } from './layer-imports.js';
+import { modulePublicApi } from './module-public-api.js';
 import { interfaceForContractsOnly } from './interface-for-contracts-only.js';
 import { noDefaultExport } from './no-default-export.js';
 import { noInheritance } from './no-inheritance.js';
 import { oneContractOneImpl } from './one-contract-one-impl.js';
+import { pureCore } from './pure-core.js';
 import { singleBarrel } from './single-barrel.js';
 import { useCaseShape } from './use-case-shape.js';
 
@@ -25,4 +28,7 @@ export const chevronRules = {
   chv023: useCaseShape,
   chv024: constructorInjection,
   chv025: implOnlyInCompositionRoot,
+  chv030: layerImports,
+  chv031: modulePublicApi,
+  chv033: pureCore,
 };
