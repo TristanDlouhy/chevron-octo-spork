@@ -128,8 +128,12 @@ set -e
 END=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 # A subscription that runs out mid-run is an infrastructure failure, not a result of the agent.
+# Only a failed run can be a limit stop. Claude's stream-json also emits routine
+# {"type":"rate_limit_event",...,"status":"allowed"} lines on every run; those are not a limit stop.
 LIMIT_HIT=false
-if tail -n 30 "$RUN/logs/transcript.jsonl" "$RUN/logs/stderr.log" 2>/dev/null \
+if [[ $EXIT -ne 0 && $EXIT -ne 124 ]] \
+  && tail -n 30 "$RUN/logs/transcript.jsonl" "$RUN/logs/stderr.log" 2>/dev/null \
+  | grep -viE '"status" *: *"allowed' \
   | grep -qiE 'usage limit|hit your (usage )?limit|rate limit|rate_limit|quota exceeded'; then
   LIMIT_HIT=true
 fi
