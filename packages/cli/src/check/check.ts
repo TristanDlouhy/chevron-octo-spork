@@ -13,6 +13,7 @@ import { checkImportCycles } from './import-cycles.js';
 import { runEslint } from './run-eslint.js';
 import { compareFindings, type ChevronFinding } from './finding.js';
 import { checkModuleLayout } from './module-layout.js';
+import { checkStrictTsconfig } from './strict-tsconfig.js';
 
 export type CheckReport = {
   readonly durationMs: number;
@@ -31,6 +32,7 @@ async function collect(projectDir: string): Promise<ChevronFinding[]> {
     ...checkModuleLayout(projectDir, MODULES_DIR),
     ...checkContractPairs(projectDir, MODULES_DIR),
     ...checkImportCycles(projectDir, 'src'),
+    ...checkStrictTsconfig(projectDir),
   ].sort(compareFindings);
 }
 

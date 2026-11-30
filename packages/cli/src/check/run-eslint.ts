@@ -19,6 +19,8 @@ export async function runEslint(
     cwd: projectDir,
     overrideConfigFile: true,
     allowInlineConfig: false,
+    // A fresh project has no 'src/' yet; that is no error, the layout rules report what is missing.
+    errorOnUnmatchedPattern: false,
     overrideConfig: chevron.configs.recommended({
       tsconfigRootDir: projectDir,
       files: [...patterns],

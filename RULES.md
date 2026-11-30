@@ -91,7 +91,7 @@ setzt die Optionen fest), **CLI** = Prüfung durch `chevron check` (dateisystem-
 
 | ID                | Slug                          | Kurzfassung                                               | Prüfung        | Stand          |
 | ----------------- | ----------------------------- | --------------------------------------------------------- | -------------- | -------------- |
-| [CHV001](#chv001) | strict-tsconfig               | tsconfig mit festem Strict-Satz                           | CLI            | geplant        |
+| [CHV001](#chv001) | strict-tsconfig               | tsconfig mit festem Strict-Satz                           | CLI            | aktiv          |
 | [CHV002](#chv002) | no-any                        | kein `any`, auch nicht implizit über unsichere Werte      | TSE            | aktiv          |
 | [CHV003](#chv003) | no-type-escape                | keine `as`-Assertions (außer `as const`), kein `!`        | TSE            | aktiv          |
 | [CHV004](#chv004) | no-ts-directives              | kein `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`      | TSE            | aktiv          |
@@ -165,7 +165,7 @@ Flags. Ein fehlendes oder auf `false` gesetztes Flag ist ein Verstoß.
 **Fehlermeldung**
 
 ```
-CHV001 strict-tsconfig: 'tsconfig.json' sets 'noUncheckedIndexedAccess' to false. Fix: Set "noUncheckedIndexedAccess": true or extend the Chevron base tsconfig.
+CHV001 strict-tsconfig: 'tsconfig.json' sets 'noUncheckedIndexedAccess' to false, not true. Fix: Set "noUncheckedIndexedAccess": true in compilerOptions.
 ```
 
 ### CHV002

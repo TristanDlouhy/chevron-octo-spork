@@ -31,7 +31,7 @@ export const ruleCatalog = [
     slug: 'strict-tsconfig',
     summary: 'tsconfig enables the fixed strict flag set.',
     checks: ['cli'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {

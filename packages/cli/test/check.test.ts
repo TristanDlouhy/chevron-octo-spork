@@ -134,6 +134,37 @@ describe('chevron check', () => {
     expect(report.findings).toEqual([]);
   }, 30_000);
 
+  it('checks a fresh project without sources and reports a lax tsconfig', async () => {
+    const target = mkdtempSync(path.join(tmpdir(), 'chevron-tsconfig-'));
+    writeFileSync(
+      path.join(target, 'tsconfig.json'),
+      [
+        '{',
+        '  "compilerOptions": {',
+        '    "strict": true,',
+        '    "noUncheckedIndexedAccess": false,',
+        '    "exactOptionalPropertyTypes": true,',
+        '    "noImplicitOverride": true,',
+        '    "noImplicitReturns": true,',
+        '    "noFallthroughCasesInSwitch": true,',
+        '    "noPropertyAccessFromIndexSignature": true,',
+        '    "verbatimModuleSyntax": true',
+        '  }',
+        '}',
+      ].join('\n'),
+    );
+    const report = await check(target);
+    expect(
+      report.findings.map((finding: ChevronFinding) => [
+        finding.ruleId,
+        finding.line,
+        finding.message,
+      ]),
+    ).toEqual([
+      ['CHV001', 4, "'tsconfig.json' sets 'noUncheckedIndexedAccess' to false, not true"],
+    ]);
+  }, 30_000);
+
   it('emits the RULES.md JSON shape with a fix for every finding', async () => {
     const report = await check(violations);
     for (const finding of report.findings) {
