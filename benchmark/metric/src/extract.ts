@@ -2,6 +2,8 @@ import { readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import ts from 'typescript';
 import type {
+  DeclarationGraph,
+  DeclarationLabel,
   DepthHistogram,
   FileGraph,
   FileLabel,
@@ -256,6 +258,74 @@ function bump(depths: DepthHistogram, depth: number): void {
   depths[i] += 1;
 }
 
+function declarationLabel(stmt: ts.Statement): DeclarationLabel | undefined {
+  if (ts.isClassDeclaration(stmt)) {
+    return 'class';
+  }
+  if (ts.isInterfaceDeclaration(stmt)) {
+    return 'interface';
+  }
+  if (ts.isTypeAliasDeclaration(stmt)) {
+    return 'type';
+  }
+  if (ts.isEnumDeclaration(stmt)) {
+    return 'enum';
+  }
+  return functionLike(stmt) ? 'function' : undefined;
+}
+
+/**
+ * Graph over the top-level functions, classes, interfaces, type aliases and enums of all source
+ * files. An edge a -> b means the body or signature of a refers to b. File boundaries play no role,
+ * so a single-file solution has as much structure here as the same code split over many files.
+ */
+function buildDeclarationGraph(
+  sources: readonly ts.SourceFile[],
+  entry: string,
+  checker: ts.TypeChecker,
+): DeclarationGraph {
+  const labels: DeclarationLabel[] = [];
+  const owners: ts.Statement[] = [];
+  const indexOf = new Map<ts.Node, number>();
+  for (const sf of sources) {
+    const isEntry = resolve(sf.fileName) === entry;
+    for (const stmt of sf.statements) {
+      const label = declarationLabel(stmt);
+      if (!label) {
+        continue;
+      }
+      const exported = hasModifier(stmt, ts.SyntaxKind.ExportKeyword);
+      indexOf.set(stmt, labels.length);
+      if (ts.isVariableStatement(stmt)) {
+        for (const d of stmt.declarationList.declarations) {
+          indexOf.set(d, labels.length);
+        }
+      }
+      labels.push(isEntry && exported ? 'entry' : label);
+      owners.push(stmt);
+    }
+  }
+  const seen = new Set<string>();
+  const edges: Array<[number, number]> = [];
+  owners.forEach((owner, from) => {
+    const visit = (node: ts.Node): void => {
+      if (ts.isIdentifier(node)) {
+        for (const decl of declarationsOf(node, checker)) {
+          const to = indexOf.get(decl);
+          const key = `${from}>${to}`;
+          if (to !== undefined && to !== from && !seen.has(key)) {
+            seen.add(key);
+            edges.push([from, to]);
+          }
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    ts.forEachChild(owner, visit);
+  });
+  return { labels, edges };
+}
+
 const BENCHMARK_DIR = resolve(import.meta.dirname, '../..');
 
 /** Extract the name-free structural model of the solution in `solutionDir` (production code in src/). */
@@ -400,6 +470,10 @@ export function extract(solutionDir: string): StructureModel {
   }
 
   const graph: FileGraph = { labels, edges };
+  const sources = files
+    .map((f) => program.getSourceFile(f))
+    .filter((sf): sf is ts.SourceFile => sf !== undefined);
+  const declarations = buildDeclarationGraph(sources, entry, checker);
   const stats: Stats = {
     files: files.length,
     maxDirDepth: maxDepth(tree),
@@ -412,5 +486,5 @@ export function extract(solutionDir: string): StructureModel {
     maxFanOut: fanOut.length === 0 ? 0 : Math.max(...fanOut),
     externalPackages: [...external].sort(),
   };
-  return { tree, depths, graph, stats };
+  return { tree, depths, graph, declarations, stats };
 }

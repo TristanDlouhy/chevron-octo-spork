@@ -1,4 +1,4 @@
-import type { DepthHistogram, FileGraph, StructureModel, TreeNode } from './model.ts';
+import type { DepthHistogram, LabelledGraph, StructureModel, TreeNode } from './model.ts';
 
 /** Postorder arrays for the Zhang–Shasha algorithm. */
 function postorder(root: TreeNode): { labels: string[]; lml: number[]; keyroots: number[] } {
@@ -96,7 +96,7 @@ export function depthDistance(a: DepthHistogram, b: DepthHistogram): number {
 }
 
 /** Weisfeiler–Lehman subtree features of a directed, labelled graph (h iterations). */
-export function wlFeatures(graph: FileGraph, h = 2): Map<string, number> {
+export function wlFeatures(graph: LabelledGraph, h = 2): Map<string, number> {
   const n = graph.labels.length;
   const out: number[][] = Array.from({ length: n }, () => []);
   const inc: number[][] = Array.from({ length: n }, () => []);
@@ -138,7 +138,7 @@ function dot(a: Map<string, number>, b: Map<string, number>): number {
   return sum;
 }
 
-export function dependencyDistance(a: FileGraph, b: FileGraph, h = 2): number {
+export function dependencyDistance(a: LabelledGraph, b: LabelledGraph, h = 2): number {
   if (a.labels.length === 0 && b.labels.length === 0) {
     return 0;
   }
@@ -161,7 +161,7 @@ export interface DistanceParts {
 export function distance(a: StructureModel, b: StructureModel): DistanceParts {
   const files = fileStructureDistance(a.tree, b.tree);
   const depth = depthDistance(a.depths, b.depths);
-  const dependencies = dependencyDistance(a.graph, b.graph);
+  const dependencies = dependencyDistance(a.declarations, b.declarations);
   return { files, depth, dependencies, total: (files + depth + dependencies) / 3 };
 }
 

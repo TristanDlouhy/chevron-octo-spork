@@ -118,6 +118,25 @@ describe('metric invariances', () => {
     expect(parts.dependencies).toBe(0);
   });
 
+  test('merging all files into one keeps D_G but sees the inner wiring', () => {
+    const merged = project('merged', {
+      'main.ts':
+        'type Level = { value: number };\n' +
+        'interface EnergyService { charge(x: number): Level; }\n' +
+        'class EnergyServiceImpl implements EnergyService {\n  charge(x: number): Level { return { value: x }; }\n}\n' +
+        'export function startStation() { return new EnergyServiceImpl().charge(1); }\n',
+    });
+    expect(distance(extract(base), extract(merged)).dependencies).toBeCloseTo(0);
+    const rewired = project('rewired', {
+      'main.ts':
+        'type Level = { value: number };\n' +
+        'interface EnergyService { charge(x: number): number; }\n' +
+        'class EnergyServiceImpl { charge(x: number): number { return x; } }\n' +
+        'export function startStation(): Level { return { value: new EnergyServiceImpl().charge(1) }; }\n',
+    });
+    expect(distance(extract(merged), extract(rewired)).dependencies).toBeGreaterThan(0);
+  });
+
   test('tests and declaration files are ignored', () => {
     const withTests = project('with-tests', {
       ...layered({
