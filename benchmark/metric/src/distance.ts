@@ -77,19 +77,20 @@ export function fileStructureDistance(a: TreeNode, b: TreeNode): number {
   return treeEditDistance(a, b) / (treeSize(a) + treeSize(b));
 }
 
-/** Total variation distance between two normalised depth histograms. */
+/**
+ * Total variation distance between two normalised depth histograms. A solution without any counted
+ * unit (no concrete class with methods, no factory) has no abstraction at all, so an empty
+ * histogram counts as "everything at depth 0" instead of being maximally far from every other one.
+ */
 export function depthDistance(a: DepthHistogram, b: DepthHistogram): number {
-  const sa = a.reduce((x, y) => x + y, 0);
-  const sb = b.reduce((x, y) => x + y, 0);
-  if (sa === 0 && sb === 0) {
-    return 0;
-  }
-  if (sa === 0 || sb === 0) {
-    return 1;
-  }
+  const flat: DepthHistogram = [1, 0, 0, 0];
+  const ha = a.some((x) => x > 0) ? a : flat;
+  const hb = b.some((x) => x > 0) ? b : flat;
+  const sa = ha.reduce((x, y) => x + y, 0);
+  const sb = hb.reduce((x, y) => x + y, 0);
   let sum = 0;
   for (let i = 0; i < 4; i += 1) {
-    sum += Math.abs((a[i] ?? 0) / sa - (b[i] ?? 0) / sb);
+    sum += Math.abs((ha[i] ?? 0) / sa - (hb[i] ?? 0) / sb);
   }
   return sum / 2;
 }

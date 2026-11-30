@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
-import { dependencyDistance, distance, treeEditDistance } from '../src/distance.ts';
+import { dependencyDistance, depthDistance, distance, treeEditDistance } from '../src/distance.ts';
 import { extract } from '../src/extract.ts';
 import type { TreeNode } from '../src/model.ts';
 
@@ -150,6 +150,12 @@ describe('building blocks', () => {
     const a: TreeNode = { kind: 'dir', children: [leaf('file')] };
     const b: TreeNode = { kind: 'dir', children: [leaf('dir')] };
     expect(treeEditDistance(a, b)).toBe(1);
+  });
+
+  test('a solution without abstraction units counts as flat for D_A', () => {
+    expect(depthDistance([0, 0, 0, 0], [1, 0, 0, 0])).toBe(0);
+    expect(depthDistance([0, 0, 0, 0], [0, 0, 0, 0])).toBe(0);
+    expect(depthDistance([0, 0, 0, 0], [0, 1, 0, 0])).toBe(1);
   });
 
   test('WL distance ignores node order', () => {
