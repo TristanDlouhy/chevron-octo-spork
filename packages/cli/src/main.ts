@@ -9,7 +9,7 @@ import { formatText } from './check/finding.js';
 const USAGE = `Usage: chevron <command> [options]
 
 Commands:
-  check       Run project-wide Chevron checks (CHV001, CHV010, CHV014, CHV020, CHV032, CHV090, CHV091)
+  check       Run all Chevron checks: per-file ESLint rules and project-wide checks
   baseline    Record current violations in chevron-baseline.json (CHV091); --prune only shrinks it
   rules       List all Chevron rule ids
 

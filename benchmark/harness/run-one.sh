@@ -81,6 +81,14 @@ if [[ -e "$RUN" ]]; then
 fi
 mkdir -p "$RUN/work" "$RUN/logs"
 
+# Variant C ships the Chevron checker as tarballs packed from this checkout (pack-chevron.sh).
+TOOLS="$BENCH/variants/$VARIANT/extra/.chevron"
+if [[ -f "$TOOLS/package.json" && ! -f "$TOOLS/chevron-cli.tgz" ]]; then
+  rm -rf "$RUN"
+  echo "variant $VARIANT needs the Chevron tools; run benchmark/harness/pack-chevron.sh first" >&2
+  exit 2
+fi
+
 # Workspace: scaffold plus the variant's extra files. Nothing else from the repository.
 cp -R "$BENCH/task/scaffold/." "$RUN/work/"
 if [[ -d "$BENCH/variants/$VARIANT/extra" ]]; then
@@ -92,6 +100,9 @@ cp "$BENCH/variants/$VARIANT/prompt.md" "$RUN/prompt.md"
 # so the scaffold the agent sees is unchanged and the agent cannot undo it by editing .gitignore.
 docker run --rm -v "$RUN/work:/work" "$IMAGE" sh -c '
   npm install --no-audit --no-fund --loglevel=error >/dev/null &&
+  if [ -f .chevron/package.json ]; then
+    npm install --prefix .chevron --no-audit --no-fund --loglevel=error >/dev/null
+  fi &&
   git init -q &&
   mkdir -p .git/info && echo node_modules/ >>.git/info/exclude &&
   git add -A &&
@@ -156,6 +167,7 @@ cat >"$RUN/meta.json" <<JSON
   "exitCode": $EXIT,
   "timedOut": $([[ $EXIT -eq 124 ]] && echo true || echo false),
   "limitHit": $LIMIT_HIT,
+  "chevronToolsCommit": $([[ -f "$TOOLS/COMMIT" ]] && echo "\"$(cat "$TOOLS/COMMIT")\"" || echo null),
   "versions": $VERSIONS
 }
 JSON

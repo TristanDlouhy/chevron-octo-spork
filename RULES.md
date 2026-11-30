@@ -91,34 +91,35 @@ setzt die Optionen fest), **CLI** = Prüfung durch `chevron check` (dateisystem-
 
 | ID                | Slug                          | Kurzfassung                                               | Prüfung        | Stand          |
 | ----------------- | ----------------------------- | --------------------------------------------------------- | -------------- | -------------- |
-| [CHV001](#chv001) | strict-tsconfig               | tsconfig mit festem Strict-Satz                           | CLI            | geplant        |
+| [CHV001](#chv001) | strict-tsconfig               | tsconfig mit festem Strict-Satz                           | CLI            | aktiv          |
 | [CHV002](#chv002) | no-any                        | kein `any`, auch nicht implizit über unsichere Werte      | TSE            | aktiv          |
 | [CHV003](#chv003) | no-type-escape                | keine `as`-Assertions (außer `as const`), kein `!`        | TSE            | aktiv          |
 | [CHV004](#chv004) | no-ts-directives              | kein `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`      | TSE            | aktiv          |
 | [CHV005](#chv005) | explicit-boundary-types       | exportierte Funktionen und Methoden haben Rückgabetypen   | TSE            | aktiv          |
-| [CHV010](#chv010) | module-layout                 | fester Ordner- und Dateiaufbau je Modul                   | CLI            | geplant        |
-| [CHV011](#chv011) | file-naming                   | kebab-case plus festes Suffix je Schicht                  | ESLint         | geplant        |
-| [CHV012](#chv012) | declaration-naming            | Bezeichner passen zum Dateinamen                          | ESLint         | geplant        |
-| [CHV013](#chv013) | no-default-export             | nur benannte Exporte                                      | ESLint         | geplant        |
-| [CHV014](#chv014) | single-barrel                 | `index.ts` nur im Modul-Wurzelordner                      | CLI            | geplant        |
-| [CHV020](#chv020) | one-contract-one-impl         | je Service/Use Case genau ein Interface + eine Impl.      | CLI + ESLint   | geplant        |
-| [CHV021](#chv021) | no-inheritance                | kein `extends` bei Klassen und Verträgen, kein `abstract` | ESLint         | geplant        |
-| [CHV022](#chv022) | interface-for-contracts-only  | `interface` nur für Verträge, Daten sind `type`           | ESLint         | geplant        |
-| [CHV023](#chv023) | use-case-shape                | ein Use Case hat genau eine Methode `execute`             | ESLint         | geplant        |
-| [CHV024](#chv024) | constructor-injection         | Abhängigkeiten nur per Konstruktor, typisiert als Vertrag | ESLint         | geplant        |
-| [CHV025](#chv025) | impl-only-in-composition-root | `*.impl.ts` nur im Composition Root importieren           | ESLint         | geplant        |
-| [CHV030](#chv030) | layer-imports                 | feste Import-Matrix zwischen Schichten                    | ESLint         | geplant        |
-| [CHV031](#chv031) | module-public-api             | fremde Module nur über deren `index.ts`                   | ESLint         | geplant        |
-| [CHV032](#chv032) | no-cycles                     | keine Kreisbezüge zwischen Dateien und Modulen            | CLI            | geplant        |
-| [CHV033](#chv033) | pure-core                     | externe Pakete und Node-Builtins nur in Adaptern          | ESLint         | geplant        |
-| [CHV040](#chv040) | no-throw-in-core              | kein `throw` außerhalb von Adaptern                       | ESLint         | geplant        |
-| [CHV041](#chv041) | try-catch-only-in-adapters    | `try`/`catch` nur in Adaptern                             | ESLint         | geplant        |
-| [CHV042](#chv042) | result-return                 | Vertragsmethoden geben ein Result zurück                  | ESLint (typed) | geplant        |
-| [CHV043](#chv043) | tagged-errors                 | Fehlertypen sind Objekte mit literalem `type`-Feld        | ESLint (typed) | geplant        |
+| [CHV010](#chv010) | module-layout                 | fester Ordner- und Dateiaufbau je Modul                   | CLI            | aktiv          |
+| [CHV011](#chv011) | file-naming                   | kebab-case plus festes Suffix je Schicht                  | ESLint         | aktiv          |
+| [CHV012](#chv012) | declaration-naming            | Bezeichner passen zum Dateinamen                          | ESLint         | aktiv          |
+| [CHV013](#chv013) | no-default-export             | nur benannte Exporte                                      | ESLint         | aktiv          |
+| [CHV014](#chv014) | single-barrel                 | `index.ts` nur im Modul-Wurzelordner                      | ESLint         | aktiv          |
+| [CHV020](#chv020) | one-contract-one-impl         | je Service/Use Case genau ein Interface + eine Impl.      | CLI + ESLint   | aktiv          |
+| [CHV021](#chv021) | no-inheritance                | kein `extends` bei Klassen und Verträgen, kein `abstract` | ESLint         | aktiv          |
+| [CHV022](#chv022) | interface-for-contracts-only  | `interface` nur für Verträge, Daten sind `type`           | ESLint         | aktiv          |
+| [CHV023](#chv023) | use-case-shape                | ein Use Case hat genau eine Methode `execute`             | ESLint         | aktiv          |
+| [CHV024](#chv024) | constructor-injection         | Abhängigkeiten nur per Konstruktor, typisiert als Vertrag | ESLint         | aktiv          |
+| [CHV025](#chv025) | impl-only-in-composition-root | `*.impl.ts` nur im Composition Root importieren           | ESLint         | aktiv          |
+| [CHV030](#chv030) | layer-imports                 | feste Import-Matrix zwischen Schichten                    | ESLint         | aktiv          |
+| [CHV031](#chv031) | module-public-api             | fremde Module nur über deren `index.ts`                   | ESLint         | aktiv          |
+| [CHV032](#chv032) | no-cycles                     | keine Kreisbezüge zwischen Dateien und Modulen            | CLI            | aktiv          |
+| [CHV033](#chv033) | pure-core                     | externe Pakete und Node-Builtins nur in Adaptern          | ESLint         | aktiv          |
+| [CHV040](#chv040) | no-throw-in-core              | kein `throw` außerhalb von Adaptern                       | ESLint         | aktiv          |
+| [CHV041](#chv041) | try-catch-only-in-adapters    | `try`/`catch` nur in Adaptern                             | ESLint         | aktiv          |
+| [CHV042](#chv042) | result-return                 | Vertragsmethoden geben ein Result zurück                  | ESLint (typed) | aktiv          |
+| [CHV043](#chv043) | tagged-errors                 | Fehlertypen sind Objekte mit literalem `type`-Feld        | ESLint (typed) | aktiv          |
 | [CHV090](#chv090) | no-inline-config              | keine `eslint-disable`-Kommentare                         | Config + CLI   | aktiv (Config) |
 | [CHV091](#chv091) | baseline-ratchet              | Baseline darf nur schrumpfen                              | CLI            | geplant        |
 
-„aktiv“ heißt: in `chevron.configs.recommended` des ESLint-Plugins bereits eingeschaltet.
+„aktiv“ heißt: bereits umgesetzt. ESLint- und TSE-Regeln sind in `chevron.configs.recommended`
+eingeschaltet, CLI-Regeln prüft `chevron check`.
 
 ---
 
@@ -164,7 +165,7 @@ Flags. Ein fehlendes oder auf `false` gesetztes Flag ist ein Verstoß.
 **Fehlermeldung**
 
 ```
-CHV001 strict-tsconfig: 'tsconfig.json' sets 'noUncheckedIndexedAccess' to false. Fix: Set "noUncheckedIndexedAccess": true or extend the Chevron base tsconfig.
+CHV001 strict-tsconfig: 'tsconfig.json' sets 'noUncheckedIndexedAccess' to false, not true. Fix: Set "noUncheckedIndexedAccess": true in compilerOptions.
 ```
 
 ### CHV002
@@ -405,7 +406,9 @@ CHV012 declaration-naming: 'find-gate.use-case.ts' must export interface 'FindGa
 **no-default-export** · Prüfung: ESLint
 
 **Aussage.** Es gibt nur benannte Exporte. Default-Exporte erlauben beliebige Namen beim Import und
-zerstören die Gleichförmigkeit.
+zerstören die Gleichförmigkeit. Die Regel gilt für Moduldateien; Einstiegspunkte von Werkzeugen außerhalb
+der Module (Konfigurationsdateien, ESLint-Formatter) dürfen einen Default-Export haben, wenn das
+Werkzeug ihn verlangt.
 
 **Schlecht**: `export default class FindGateImpl { … }`
 
@@ -419,10 +422,11 @@ CHV013 no-default-export: Default export in 'find-gate.use-case.impl.ts'. Fix: U
 
 ### CHV014
 
-**single-barrel** · Prüfung: CLI
+**single-barrel** · Prüfung: ESLint (über den Dateipfad)
 
 **Aussage.** Pro Modul gibt es genau eine `index.ts`, im Modul-Wurzelordner. Sie enthält nur
-Re-Exporte (`export { … } from` / `export type { … } from`), keine eigene Logik. Exportiert werden
+Re-Exporte (`export { … } from` / `export type { … } from`), keine eigene Logik und kein
+`export *`. Exportiert werden
 dürfen: Domain-Typen, Vertrags-Interfaces samt Ein-/Ausgabetypen, Adapter-Klassen und die
 `create<Modul>Module`-Funktion. Nicht exportiert werden: `*.impl.ts`.
 
@@ -594,10 +598,13 @@ CHV023 use-case-shape: Use case 'GateUseCases' declares methods 'find', 'registe
 
 **constructor-injection** · Prüfung: ESLint (typed)
 
-**Aussage.** Implementierungen (`*.impl.ts`) und Adapter bekommen ihre Abhängigkeiten ausschließlich
-über Konstruktor-Parameter mit `private readonly`. Jeder Parameter ist als Vertrag typisiert (Port-,
+**Aussage.** Implementierungen (`*.impl.ts`) bekommen ihre Abhängigkeiten ausschließlich über
+Konstruktor-Parameter mit `private readonly`. Jeder Parameter ist als Vertrag typisiert (Port-,
 Service- oder Use-Case-Interface) oder als `type` aus `domain/` (Konfiguration). Innerhalb von
-`*.impl.ts` gibt es kein `new` auf Klassen und keinen modulweiten veränderlichen Zustand.
+`*.impl.ts` gibt es kein `new` auf Klassen des Projekts (Bibliotheksklassen wie `Map` sind erlaubt)
+und keinen modulweiten veränderlichen Zustand (`let`, `var`). Adapter bekommen ihre Abhängigkeiten
+ebenfalls über den Konstruktor, dürfen dort aber technische Typen nehmen
+([ADR 0003](docs/adr/0003-eingangsadapter-und-app-composition-root.md)).
 
 **Schlecht**
 
@@ -672,8 +679,12 @@ CHV025 impl-only-in-composition-root: 'find-gate.use-case.impl.ts' imports '../s
 | `index.ts`            |   ✅   |  ✅   |          ✅          |       ❌        |          ✅           |        ❌        |    ✅    |            ❌            |
 
 ¹ nur `import type` von Fehlertypen, die im eigenen Fehlertyp vorkommen (z. B. `GateRepositoryError`, `GateLookupError`).
+Maschinell geprüft wird nur, dass es ein `import type` ist.
 ² nur Use-Case-Interfaces fremder Module (über deren `index.ts`). Die Instanz kommt per
 Konstruktor; die Verdrahtung macht der Composition Root der Anwendung. Kreise sind verboten (CHV032).
+
+Imports von `*.impl.ts` meldet CHV025 (in `index.ts` CHV014), nicht CHV030. Imports aus fremden
+Modulen an `index.ts` vorbei meldet CHV031.
 
 Daraus folgen die Aufrufregeln: **Services rufen keine Services, Use Cases rufen keine Use Cases
 desselben Moduls, Adapter rufen nur Use Cases.**
@@ -740,8 +751,9 @@ CHV032 no-cycles: Module cycle dialing -> energy-budget -> dialing. Fix: Break t
 **Aussage.** Imports von npm-Paketen und Node-Builtins (`node:fs`, `node:http` …) sind nur in
 `adapters/` und im Composition Root erlaubt. Einzige Ausnahme: die konfigurierte Result-Bibliothek
 (Standard: `neverthrow`), die überall erlaubt ist. Ebenso verboten im Kern: globale I/O- und
-Zeitquellen (`fetch`, `process`, `console`, `Date.now()`, `new Date()`, `Math.random()`); sie
-kommen über Ports (z. B. `Clock`).
+Zeitquellen (`fetch`, `process`, `console`, `crypto`, `performance`, `setTimeout`, `setInterval`,
+`setImmediate`, `Date.now()`, `new Date()` ohne Argument, `Math.random()`); sie kommen über Ports
+(z. B. `Clock`).
 
 **Schlecht**
 
@@ -839,7 +851,8 @@ CHV041 try-catch-only-in-adapters: 'try' block in 'use-cases/find-gate.use-case.
 **Aussage.** Jede Methode eines Vertrags (Port, Service, Use Case) und jede exportierte Funktion in
 `domain/`, die scheitern kann, gibt einen der konfigurierten Result-Typen zurück. Domain-Funktionen,
 die nicht scheitern können, geben ihren Wert direkt zurück. `void`, `undefined` und `Promise<T>`
-ohne Result sind als Rückgabetyp von Vertragsmethoden verboten.
+ohne Result sind als Rückgabetyp von Vertragsmethoden verboten. Maschinell geprüft werden die Vertragsmethoden; ob eine
+Domain-Funktion scheitern kann, ist nicht entscheidbar und bleibt Review-Sache.
 
 **Schlecht**
 
@@ -870,7 +883,8 @@ CHV042 result-return: 'GateRepository.findByAddress' returns 'Promise<Gate | nul
 **Aussage.** Der Fehlertyp `E` eines Results ist ein Objekttyp oder eine Union von Objekttypen, die
 jeweils ein Feld `type` mit einem String-Literal haben (diskriminierte Union). Keine `Error`-Klassen,
 keine Strings, keine Enums. Fehlertyp-Namen sind PascalCase-Substantive (`GateNotFound`), der Wert
-von `type` ist identisch mit dem Typnamen.
+von `type` ist identisch mit dem Typnamen. Geprüft werden die Rückgabetypen der Vertragsmethoden und der
+exportierten Domain-Funktionen; `never` als Fehlertyp ist erlaubt.
 
 **Schlecht**
 
@@ -964,8 +978,9 @@ CHV091 baseline-ratchet: 'chevron-baseline.json' grew for CHV040 in 'src/legacy/
 2. **Modulübergreifende Aufrufe.** v0 erlaubt Use Case → fremder Use Case über `index.ts`. Alternative
    wäre ein reiner Port-Ansatz (Modul A definiert Port, Adapter delegiert an Modul B). Strenger, aber
    mehr Code.
-3. **Eingangsadapter.** Ob HTTP-Routen in `adapters/` des Moduls oder in einem eigenen App-Ordner
-   (`src/app/`) liegen, ist noch nicht festgelegt. Ebenso Ort und Form des App-Composition-Roots.
+3. **Eingangsadapter.** Erledigt durch
+   [ADR 0003](docs/adr/0003-eingangsadapter-und-app-composition-root.md): HTTP-Routen sind Adapter in
+   `adapters/` ihres Moduls, `src/main.ts` ist der App-Composition-Root.
 4. **Klasse vs. Fabrikfunktion.** v0 legt Klassen mit `implements` fest, weil das statisch eindeutig
    prüfbar ist. Fabrikfunktionen mit Rückgabetyp wären idiomatischer, aber schwerer eindeutig zu
    prüfen.

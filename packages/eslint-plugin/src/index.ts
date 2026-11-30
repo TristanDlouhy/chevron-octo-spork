@@ -19,6 +19,7 @@ export {
   LAYERS,
   partnerFileName,
   resolveModulePath,
+  resolveRelativeImport,
   type ContractFile,
   type ModulePath,
 } from './rules/module-path.js';
@@ -30,7 +31,7 @@ const plugin = {
     name: 'eslint-plugin-chevron',
     version: '0.0.0',
   },
-  // Registered, not yet enabled in `recommended` (status 'planned' in rule-catalog.ts).
+  // All rules are enabled in `recommended` (status 'active' in rule-catalog.ts).
   rules: chevronRules,
 } satisfies TSESLint.FlatConfig.Plugin;
 

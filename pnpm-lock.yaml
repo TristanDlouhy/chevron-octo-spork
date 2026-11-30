@@ -64,6 +64,9 @@ importers:
       eslint:
         specifier: 10.15.0
         version: 10.15.0
+      neverthrow:
+        specifier: 8.2.0
+        version: 8.2.0
       typescript:
         specifier: 6.0.3
         version: 6.0.3

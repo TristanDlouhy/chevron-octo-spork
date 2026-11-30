@@ -31,7 +31,7 @@ export const ruleCatalog = [
     slug: 'strict-tsconfig',
     summary: 'tsconfig enables the fixed strict flag set.',
     checks: ['cli'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -82,7 +82,7 @@ export const ruleCatalog = [
     slug: 'module-layout',
     summary: 'Fixed directory and file layout per module.',
     checks: ['cli'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -90,7 +90,7 @@ export const ruleCatalog = [
     slug: 'file-naming',
     summary: 'kebab-case file names with a fixed suffix per layer.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -98,7 +98,7 @@ export const ruleCatalog = [
     slug: 'declaration-naming',
     summary: 'Main declaration name follows from the file name.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -106,15 +106,15 @@ export const ruleCatalog = [
     slug: 'no-default-export',
     summary: 'Named exports only.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
     id: 'CHV014',
     slug: 'single-barrel',
     summary: 'index.ts only at the module root, re-exports only.',
-    checks: ['cli'],
-    status: 'planned',
+    checks: ['eslint'],
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -122,7 +122,7 @@ export const ruleCatalog = [
     slug: 'one-contract-one-impl',
     summary: 'Exactly one interface and one implementation per service/use case.',
     checks: ['cli', 'eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -130,7 +130,7 @@ export const ruleCatalog = [
     slug: 'no-inheritance',
     summary: "No 'extends' on classes or contracts, no 'abstract'.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -138,7 +138,7 @@ export const ruleCatalog = [
     slug: 'interface-for-contracts-only',
     summary: "'interface' only for contracts; data is 'type'.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -146,7 +146,7 @@ export const ruleCatalog = [
     slug: 'use-case-shape',
     summary: "A use case has exactly one method 'execute(input)'.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -154,7 +154,7 @@ export const ruleCatalog = [
     slug: 'constructor-injection',
     summary: 'Dependencies only via constructor, typed as contracts.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -162,7 +162,7 @@ export const ruleCatalog = [
     slug: 'impl-only-in-composition-root',
     summary: '*.impl.ts is imported only by the composition root and tests.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -170,7 +170,7 @@ export const ruleCatalog = [
     slug: 'layer-imports',
     summary: 'Fixed import matrix between layers.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -178,7 +178,7 @@ export const ruleCatalog = [
     slug: 'module-public-api',
     summary: 'Other modules only via their index.ts.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -186,7 +186,7 @@ export const ruleCatalog = [
     slug: 'no-cycles',
     summary: 'No import cycles between files or modules.',
     checks: ['cli'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -194,7 +194,7 @@ export const ruleCatalog = [
     slug: 'pure-core',
     summary: 'npm packages and Node builtins only in adapters.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -202,7 +202,7 @@ export const ruleCatalog = [
     slug: 'no-throw-in-core',
     summary: "No 'throw' outside adapters.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -210,7 +210,7 @@ export const ruleCatalog = [
     slug: 'try-catch-only-in-adapters',
     summary: "'try'/'catch' only in adapters.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -218,7 +218,7 @@ export const ruleCatalog = [
     slug: 'result-return',
     summary: 'Contract methods return a Result type.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -226,7 +226,7 @@ export const ruleCatalog = [
     slug: 'tagged-errors',
     summary: "Error types are objects with a literal 'type' field.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
