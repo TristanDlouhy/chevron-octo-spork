@@ -103,10 +103,10 @@ setzt die Optionen fest), **CLI** = Prüfung durch `chevron check` (dateisystem-
 | [CHV014](#chv014) | single-barrel                 | `index.ts` nur im Modul-Wurzelordner                      | ESLint         | aktiv          |
 | [CHV020](#chv020) | one-contract-one-impl         | je Service/Use Case genau ein Interface + eine Impl.      | CLI + ESLint   | aktiv          |
 | [CHV021](#chv021) | no-inheritance                | kein `extends` bei Klassen und Verträgen, kein `abstract` | ESLint         | aktiv          |
-| [CHV022](#chv022) | interface-for-contracts-only  | `interface` nur für Verträge, Daten sind `type`           | ESLint         | geplant        |
-| [CHV023](#chv023) | use-case-shape                | ein Use Case hat genau eine Methode `execute`             | ESLint         | geplant        |
-| [CHV024](#chv024) | constructor-injection         | Abhängigkeiten nur per Konstruktor, typisiert als Vertrag | ESLint         | geplant        |
-| [CHV025](#chv025) | impl-only-in-composition-root | `*.impl.ts` nur im Composition Root importieren           | ESLint         | geplant        |
+| [CHV022](#chv022) | interface-for-contracts-only  | `interface` nur für Verträge, Daten sind `type`           | ESLint         | aktiv          |
+| [CHV023](#chv023) | use-case-shape                | ein Use Case hat genau eine Methode `execute`             | ESLint         | aktiv          |
+| [CHV024](#chv024) | constructor-injection         | Abhängigkeiten nur per Konstruktor, typisiert als Vertrag | ESLint         | aktiv          |
+| [CHV025](#chv025) | impl-only-in-composition-root | `*.impl.ts` nur im Composition Root importieren           | ESLint         | aktiv          |
 | [CHV030](#chv030) | layer-imports                 | feste Import-Matrix zwischen Schichten                    | ESLint         | geplant        |
 | [CHV031](#chv031) | module-public-api             | fremde Module nur über deren `index.ts`                   | ESLint         | geplant        |
 | [CHV032](#chv032) | no-cycles                     | keine Kreisbezüge zwischen Dateien und Modulen            | CLI            | geplant        |
@@ -598,10 +598,13 @@ CHV023 use-case-shape: Use case 'GateUseCases' declares methods 'find', 'registe
 
 **constructor-injection** · Prüfung: ESLint (typed)
 
-**Aussage.** Implementierungen (`*.impl.ts`) und Adapter bekommen ihre Abhängigkeiten ausschließlich
-über Konstruktor-Parameter mit `private readonly`. Jeder Parameter ist als Vertrag typisiert (Port-,
+**Aussage.** Implementierungen (`*.impl.ts`) bekommen ihre Abhängigkeiten ausschließlich über
+Konstruktor-Parameter mit `private readonly`. Jeder Parameter ist als Vertrag typisiert (Port-,
 Service- oder Use-Case-Interface) oder als `type` aus `domain/` (Konfiguration). Innerhalb von
-`*.impl.ts` gibt es kein `new` auf Klassen und keinen modulweiten veränderlichen Zustand.
+`*.impl.ts` gibt es kein `new` auf Klassen des Projekts (Bibliotheksklassen wie `Map` sind erlaubt)
+und keinen modulweiten veränderlichen Zustand (`let`, `var`). Adapter bekommen ihre Abhängigkeiten
+ebenfalls über den Konstruktor, dürfen dort aber technische Typen nehmen
+([ADR 0003](docs/adr/0003-eingangsadapter-und-app-composition-root.md)).
 
 **Schlecht**
 
@@ -968,8 +971,9 @@ CHV091 baseline-ratchet: 'chevron-baseline.json' grew for CHV040 in 'src/legacy/
 2. **Modulübergreifende Aufrufe.** v0 erlaubt Use Case → fremder Use Case über `index.ts`. Alternative
    wäre ein reiner Port-Ansatz (Modul A definiert Port, Adapter delegiert an Modul B). Strenger, aber
    mehr Code.
-3. **Eingangsadapter.** Ob HTTP-Routen in `adapters/` des Moduls oder in einem eigenen App-Ordner
-   (`src/app/`) liegen, ist noch nicht festgelegt. Ebenso Ort und Form des App-Composition-Roots.
+3. **Eingangsadapter.** Erledigt durch
+   [ADR 0003](docs/adr/0003-eingangsadapter-und-app-composition-root.md): HTTP-Routen sind Adapter in
+   `adapters/` ihres Moduls, `src/main.ts` ist der App-Composition-Root.
 4. **Klasse vs. Fabrikfunktion.** v0 legt Klassen mit `implements` fest, weil das statisch eindeutig
    prüfbar ist. Fabrikfunktionen mit Rückgabetyp wären idiomatischer, aber schwerer eindeutig zu
    prüfen.

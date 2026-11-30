@@ -138,7 +138,7 @@ export const ruleCatalog = [
     slug: 'interface-for-contracts-only',
     summary: "'interface' only for contracts; data is 'type'.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -146,7 +146,7 @@ export const ruleCatalog = [
     slug: 'use-case-shape',
     summary: "A use case has exactly one method 'execute(input)'.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -154,7 +154,7 @@ export const ruleCatalog = [
     slug: 'constructor-injection',
     summary: 'Dependencies only via constructor, typed as contracts.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -162,7 +162,7 @@ export const ruleCatalog = [
     slug: 'impl-only-in-composition-root',
     summary: '*.impl.ts is imported only by the composition root and tests.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {

@@ -68,9 +68,11 @@ Tests sit next to the tested file as `<file>.test.ts`.
   `type` aliases. `domain/` contains no classes.
 - A use case interface has exactly one method `execute(input: <UseCase>Input)` returning
   `Result<…, <UseCase>Error>` or `ResultAsync<…, <UseCase>Error>`.
-- Implementations and adapters receive dependencies only as `private readonly` constructor parameters,
-  typed as a contract or a domain `type`. No `new` of classes and no mutable module-level state inside
-  `*.impl.ts`.
+- Implementations (`*.impl.ts`) receive dependencies only as `private readonly` constructor
+  parameters, typed as a contract or a domain `type`. Inside `*.impl.ts` there is no `new` of your own
+  classes (library classes such as `Map` are fine) and no module-level `let` or `var`. Adapters also
+  take their dependencies through the constructor, but may use technical types there (clients,
+  servers, seed data).
 - Only `<module>.module.ts` (and tests) import `*.impl.ts`. Everything else depends on interfaces.
 
 ## Imports
