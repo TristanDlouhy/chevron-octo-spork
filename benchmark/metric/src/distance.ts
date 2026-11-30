@@ -1,4 +1,4 @@
-import type { DepthHistogram, FileGraph, StructureModel, TreeNode } from './model.ts';
+import type { DepthHistogram, LabelledGraph, StructureModel, TreeNode } from './model.ts';
 
 /** Postorder arrays for the Zhang–Shasha algorithm. */
 function postorder(root: TreeNode): { labels: string[]; lml: number[]; keyroots: number[] } {
@@ -77,25 +77,26 @@ export function fileStructureDistance(a: TreeNode, b: TreeNode): number {
   return treeEditDistance(a, b) / (treeSize(a) + treeSize(b));
 }
 
-/** Total variation distance between two normalised depth histograms. */
+/**
+ * Total variation distance between two normalised depth histograms. A solution without any counted
+ * unit (no concrete class with methods, no factory) has no abstraction at all, so an empty
+ * histogram counts as "everything at depth 0" instead of being maximally far from every other one.
+ */
 export function depthDistance(a: DepthHistogram, b: DepthHistogram): number {
-  const sa = a.reduce((x, y) => x + y, 0);
-  const sb = b.reduce((x, y) => x + y, 0);
-  if (sa === 0 && sb === 0) {
-    return 0;
-  }
-  if (sa === 0 || sb === 0) {
-    return 1;
-  }
+  const flat: DepthHistogram = [1, 0, 0, 0];
+  const ha = a.some((x) => x > 0) ? a : flat;
+  const hb = b.some((x) => x > 0) ? b : flat;
+  const sa = ha.reduce((x, y) => x + y, 0);
+  const sb = hb.reduce((x, y) => x + y, 0);
   let sum = 0;
   for (let i = 0; i < 4; i += 1) {
-    sum += Math.abs((a[i] ?? 0) / sa - (b[i] ?? 0) / sb);
+    sum += Math.abs((ha[i] ?? 0) / sa - (hb[i] ?? 0) / sb);
   }
   return sum / 2;
 }
 
 /** Weisfeiler–Lehman subtree features of a directed, labelled graph (h iterations). */
-export function wlFeatures(graph: FileGraph, h = 2): Map<string, number> {
+export function wlFeatures(graph: LabelledGraph, h = 2): Map<string, number> {
   const n = graph.labels.length;
   const out: number[][] = Array.from({ length: n }, () => []);
   const inc: number[][] = Array.from({ length: n }, () => []);
@@ -137,7 +138,7 @@ function dot(a: Map<string, number>, b: Map<string, number>): number {
   return sum;
 }
 
-export function dependencyDistance(a: FileGraph, b: FileGraph, h = 2): number {
+export function dependencyDistance(a: LabelledGraph, b: LabelledGraph, h = 2): number {
   if (a.labels.length === 0 && b.labels.length === 0) {
     return 0;
   }
@@ -160,7 +161,7 @@ export interface DistanceParts {
 export function distance(a: StructureModel, b: StructureModel): DistanceParts {
   const files = fileStructureDistance(a.tree, b.tree);
   const depth = depthDistance(a.depths, b.depths);
-  const dependencies = dependencyDistance(a.graph, b.graph);
+  const dependencies = dependencyDistance(a.declarations, b.declarations);
   return { files, depth, dependencies, total: (files + depth + dependencies) / 3 };
 }
 
