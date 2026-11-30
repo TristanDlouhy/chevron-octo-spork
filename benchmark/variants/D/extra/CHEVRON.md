@@ -50,10 +50,11 @@ Tests sit next to the tested file as `<file>.test.ts`.
   `place-order.use-case.ts` exports `interface PlaceOrder` and `place-order.use-case.impl.ts` exports
   `class PlaceOrderImpl`; `in-memory-order-repository.adapter.ts` exports `class InMemoryOrderRepository`;
   `ordering.module.ts` exports `function createOrderingModule`.
-- Contract files may also export their input, output and error types (`PlaceOrderInput`,
-  `PlaceOrderError`). Implementation files export only their class.
+- Contract files may also export types that start with the same name (`PlaceOrderInput`,
+  `PlaceOrderError`). Implementation and adapter files export only their class.
 - Named exports only, no `export default`.
-- `index.ts` exists only in the module root and only re-exports: domain types, contract interfaces with
+- `index.ts` exists only in the module root and holds only named re-exports (`export { … } from`,
+  `export type { … } from`, no `export *`): domain types, contract interfaces with
   their input/output/error types, adapter classes and `create<Module>Module`. Never `*.impl.ts`.
 
 ## Exactly one level of abstraction
