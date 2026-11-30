@@ -111,10 +111,10 @@ setzt die Optionen fest), **CLI** = Prüfung durch `chevron check` (dateisystem-
 | [CHV031](#chv031) | module-public-api             | fremde Module nur über deren `index.ts`                   | ESLint         | aktiv          |
 | [CHV032](#chv032) | no-cycles                     | keine Kreisbezüge zwischen Dateien und Modulen            | CLI            | aktiv          |
 | [CHV033](#chv033) | pure-core                     | externe Pakete und Node-Builtins nur in Adaptern          | ESLint         | aktiv          |
-| [CHV040](#chv040) | no-throw-in-core              | kein `throw` außerhalb von Adaptern                       | ESLint         | geplant        |
-| [CHV041](#chv041) | try-catch-only-in-adapters    | `try`/`catch` nur in Adaptern                             | ESLint         | geplant        |
-| [CHV042](#chv042) | result-return                 | Vertragsmethoden geben ein Result zurück                  | ESLint (typed) | geplant        |
-| [CHV043](#chv043) | tagged-errors                 | Fehlertypen sind Objekte mit literalem `type`-Feld        | ESLint (typed) | geplant        |
+| [CHV040](#chv040) | no-throw-in-core              | kein `throw` außerhalb von Adaptern                       | ESLint         | aktiv          |
+| [CHV041](#chv041) | try-catch-only-in-adapters    | `try`/`catch` nur in Adaptern                             | ESLint         | aktiv          |
+| [CHV042](#chv042) | result-return                 | Vertragsmethoden geben ein Result zurück                  | ESLint (typed) | aktiv          |
+| [CHV043](#chv043) | tagged-errors                 | Fehlertypen sind Objekte mit literalem `type`-Feld        | ESLint (typed) | aktiv          |
 | [CHV090](#chv090) | no-inline-config              | keine `eslint-disable`-Kommentare                         | Config + CLI   | aktiv (Config) |
 | [CHV091](#chv091) | baseline-ratchet              | Baseline darf nur schrumpfen                              | CLI            | geplant        |
 
@@ -851,7 +851,8 @@ CHV041 try-catch-only-in-adapters: 'try' block in 'use-cases/find-gate.use-case.
 **Aussage.** Jede Methode eines Vertrags (Port, Service, Use Case) und jede exportierte Funktion in
 `domain/`, die scheitern kann, gibt einen der konfigurierten Result-Typen zurück. Domain-Funktionen,
 die nicht scheitern können, geben ihren Wert direkt zurück. `void`, `undefined` und `Promise<T>`
-ohne Result sind als Rückgabetyp von Vertragsmethoden verboten.
+ohne Result sind als Rückgabetyp von Vertragsmethoden verboten. Maschinell geprüft werden die Vertragsmethoden; ob eine
+Domain-Funktion scheitern kann, ist nicht entscheidbar und bleibt Review-Sache.
 
 **Schlecht**
 
@@ -882,7 +883,8 @@ CHV042 result-return: 'GateRepository.findByAddress' returns 'Promise<Gate | nul
 **Aussage.** Der Fehlertyp `E` eines Results ist ein Objekttyp oder eine Union von Objekttypen, die
 jeweils ein Feld `type` mit einem String-Literal haben (diskriminierte Union). Keine `Error`-Klassen,
 keine Strings, keine Enums. Fehlertyp-Namen sind PascalCase-Substantive (`GateNotFound`), der Wert
-von `type` ist identisch mit dem Typnamen.
+von `type` ist identisch mit dem Typnamen. Geprüft werden die Rückgabetypen der Vertragsmethoden und der
+exportierten Domain-Funktionen; `never` als Fehlertyp ist erlaubt.
 
 **Schlecht**
 

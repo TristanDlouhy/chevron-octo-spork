@@ -202,7 +202,7 @@ export const ruleCatalog = [
     slug: 'no-throw-in-core',
     summary: "No 'throw' outside adapters.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -210,7 +210,7 @@ export const ruleCatalog = [
     slug: 'try-catch-only-in-adapters',
     summary: "'try'/'catch' only in adapters.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -218,7 +218,7 @@ export const ruleCatalog = [
     slug: 'result-return',
     summary: 'Contract methods return a Result type.',
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {
@@ -226,7 +226,7 @@ export const ruleCatalog = [
     slug: 'tagged-errors',
     summary: "Error types are objects with a literal 'type' field.",
     checks: ['eslint'],
-    status: 'planned',
+    status: 'active',
     delegatesTo: [],
   },
   {

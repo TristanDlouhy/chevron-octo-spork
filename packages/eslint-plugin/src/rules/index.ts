@@ -7,9 +7,13 @@ import { modulePublicApi } from './module-public-api.js';
 import { interfaceForContractsOnly } from './interface-for-contracts-only.js';
 import { noDefaultExport } from './no-default-export.js';
 import { noInheritance } from './no-inheritance.js';
+import { noThrowInCore } from './no-throw-in-core.js';
 import { oneContractOneImpl } from './one-contract-one-impl.js';
 import { pureCore } from './pure-core.js';
+import { resultReturn } from './result-return.js';
 import { singleBarrel } from './single-barrel.js';
+import { taggedErrors } from './tagged-errors.js';
+import { tryCatchOnlyInAdapters } from './try-catch-only-in-adapters.js';
 import { useCaseShape } from './use-case-shape.js';
 
 /**
@@ -31,4 +35,8 @@ export const chevronRules = {
   chv030: layerImports,
   chv031: modulePublicApi,
   chv033: pureCore,
+  chv040: noThrowInCore,
+  chv041: tryCatchOnlyInAdapters,
+  chv042: resultReturn,
+  chv043: taggedErrors,
 };

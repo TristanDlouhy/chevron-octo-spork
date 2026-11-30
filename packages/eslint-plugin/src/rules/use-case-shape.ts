@@ -20,7 +20,8 @@ function referenceName(node: TSESTree.TypeNode | undefined): string | undefined 
 
 /**
  * CHV023: a use case is one operation. Its interface has exactly one method
- * `execute(input: <UseCase>Input)` returning `Result`/`ResultAsync` with `<UseCase>Error`.
+ * `execute(input: <UseCase>Input)`; if it returns `Result`/`ResultAsync`, the error type is
+ * `<UseCase>Error`. Returning no Result at all is reported by CHV042.
  */
 export const useCaseShape = createRule({
   name: 'chv023',
@@ -79,9 +80,10 @@ export const useCaseShape = createRule({
         const resultName = referenceName(returnType);
         const errorArgument =
           returnType?.type === 'TSTypeReference' ? returnType.typeArguments?.params[1] : undefined;
+        // A return type that is no Result at all is CHV042's finding.
         if (
-          resultName === undefined ||
-          !RESULT_TYPES.has(resultName) ||
+          resultName !== undefined &&
+          RESULT_TYPES.has(resultName) &&
           referenceName(errorArgument) !== errorType
         ) {
           report(
