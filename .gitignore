@@ -5,3 +5,6 @@ coverage/
 .DS_Store
 .env
 .env.*
+# Packed by benchmark/harness/pack-chevron.sh, never committed.
+benchmark/variants/C/extra/.chevron/*.tgz
+benchmark/variants/C/extra/.chevron/COMMIT

@@ -41,6 +41,13 @@ driving adapters in the `adapters/` folder of the module they belong to (`http-<
 
 Tests sit next to the tested file as `<file>.test.ts`.
 
+## TypeScript configuration
+
+`tsconfig.json` keeps everything it has and additionally sets these `compilerOptions` to `true`:
+`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`,
+`noImplicitReturns`, `noFallthroughCasesInSwitch`, `noPropertyAccessFromIndexSignature`,
+`useUnknownInCatchVariables`, `verbatimModuleSyntax`.
+
 ## Naming
 
 - File names are kebab-case with the suffix of their layer, as in the layout above.

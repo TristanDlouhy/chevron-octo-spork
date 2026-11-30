@@ -1,0 +1,16 @@
+{
+  "name": "chevron-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Chevron checker for benchmark variant C. Installed by the harness; tarballs come from benchmark/harness/pack-chevron.sh.",
+  "dependencies": {
+    "chevron-cli": "file:./chevron-cli.tgz",
+    "eslint": "10.15.0",
+    "eslint-plugin-chevron": "file:./eslint-plugin-chevron.tgz",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  },
+  "overrides": {
+    "eslint-plugin-chevron": "file:./eslint-plugin-chevron.tgz"
+  }
+}

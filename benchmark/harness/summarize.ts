@@ -28,6 +28,9 @@ interface Run {
   // Subscription runs only: what the run would have cost at API list prices. Not billed, not a cost.
   listPriceEstimateUsd: number | null;
   model: StructureModel | null;
+  // Chevron findings incl. those a baseline suppressed; null if the run was not checked.
+  chevronFindings: number | null;
+  chevronByRule: Record<string, number> | null;
 }
 
 const runs: Run[] = [];
@@ -41,6 +44,11 @@ for (const name of readdirSync(outRoot).sort()) {
   const hasSource = existsSync(join(dir, 'work/src'));
   const auth = meta.auth ?? 'key';
   const tokens = readJson(join(dir, 'eval/tokens.json'));
+  const chevron = readJson(join(dir, 'eval/chevron.json'));
+  const chevronRules: Record<string, number> = {};
+  for (const finding of chevron?.findings ?? []) {
+    chevronRules[finding.ruleId] = (chevronRules[finding.ruleId] ?? 0) + 1;
+  }
   const costUsd: number | null = typeof tokens?.costUsd === 'number' ? tokens.costUsd : null;
   runs.push({
     runId: meta.runId,
@@ -56,6 +64,8 @@ for (const name of readdirSync(outRoot).sort()) {
     apiCostUsd: auth === 'subscription' ? null : costUsd,
     listPriceEstimateUsd: auth === 'subscription' ? costUsd : null,
     model: hasSource ? extract(join(dir, 'work')) : null,
+    chevronFindings: chevron === null ? null : chevron.findings.length + (chevron.suppressed ?? 0),
+    chevronByRule: chevron === null ? null : chevronRules,
   });
 }
 
@@ -78,6 +88,7 @@ const byVariant = variants.map((variant) => {
   const all = runs.filter((r) => r.variant === variant);
   const apiCosts = present(all.map((r) => r.apiCostUsd));
   const estimates = present(all.map((r) => r.listPriceEstimateUsd));
+  const checked = present(all.map((r) => r.chevronFindings));
   return {
     variant,
     runs: all.length,
@@ -93,6 +104,9 @@ const byVariant = variants.map((variant) => {
     runsWithApiCost: apiCosts.length,
     medianListPriceEstimateUsd: median(estimates),
     runsWithListPriceEstimate: estimates.length,
+    medianChevronFindings: median(checked),
+    chevronCleanRate: mean(checked.map((n) => (n === 0 ? 1 : 0))),
+    runsChevronChecked: checked.length,
   };
 });
 

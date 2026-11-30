@@ -38,6 +38,31 @@ Stoppt `run-plan.sh` wegen eines Abo-Limits, nach dem Reset dieselben Zeilen `ex
 übersprungen. Ein Lauf dauert höchstens 45 Minuten, der ganze Pilot also bis zu 7,5 Stunden reine
 Laufzeit. Am besten in `tmux` starten, damit ein geschlossenes Terminal den Plan nicht abbricht.
 
+## Pilot C und D (Claude-Abo, A1, A2)
+
+Variante C bringt den Chevron-Prüfer mit. `pack-chevron.sh` packt ESLint-Plugin und CLI aus dem
+aktuellen Commit nach `benchmark/variants/C/extra/.chevron/`; `run-one.sh` installiert sie im
+Arbeitsordner und vermerkt den Commit in `meta.json` (`chevronToolsCommit`). Ohne gepackte Werkzeuge
+startet kein C-Lauf. `evaluate.sh` prüft damit jeden Lauf jeder Variante und schreibt
+`eval/chevron.json`; die Zusammenfassung zeigt die Befunde je Lauf und Variante.
+
+```sh
+git checkout main && git pull
+pnpm install
+docker build -t chevron-bench:latest benchmark/harness
+benchmark/harness/pack-chevron.sh
+
+export CHEVRON_RUNS=~/chevron-runs/pilot-cd
+
+# 2 Varianten × 2 Agents × 5 Wiederholungen = 20 Läufe in zufälliger Reihenfolge
+node benchmark/harness/plan.ts 20261201 5 C,D A1,A2 > "$CHEVRON_RUNS.plan.txt"
+CHEVRON_AUTH=subscription benchmark/harness/run-plan.sh "$CHEVRON_RUNS.plan.txt"
+
+node benchmark/harness/summarize.ts > pilot-cd-summary.json
+node benchmark/metric/src/cli.ts "$CHEVRON_RUNS"/C-* > pilot-c-distances.json
+node benchmark/metric/src/cli.ts "$CHEVRON_RUNS"/D-* > pilot-d-distances.json
+```
+
 ## Auth-Modus: API-Key oder Abo
 
 `CHEVRON_AUTH` wählt pro Aufruf, wie sich die Agent-CLI anmeldet. Die Variable wird beim Aufruf
@@ -103,7 +128,7 @@ Läufe landen in `~/chevron-runs/<variante>-<agent>-r<n>/` (anpassbar mit `CHEVR
 | `prompt.md`             | der übergebene Prompt                                                                |
 | `logs/transcript.jsonl` | vollständiges Transkript (stream-json)                                               |
 | `meta.json`             | Agent, Modell, Auth-Modus, Versionen, Start, Ende, Exit-Code, Timeout, Limit-Abbruch |
-| `eval/`                 | `tsc`-Ergebnis, versteckte Tests (`acceptance.json`), Tokens, geschätzte Kosten      |
+| `eval/`                 | `tsc`, versteckte Tests (`acceptance.json`), Chevron-Befunde, Tokens, Kosten         |
 
 `node_modules/` steht in `work/.git/info/exclude` und landet in keinem der beiden Commits. Das Gerüst
 selbst bekommt keine `.gitignore`, damit alle Varianten dasselbe Gerüst sehen und ein Agent den
